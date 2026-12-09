@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <meta
+      name="description"
+      content="Celebrate the wedding of Tobe and Chidera. Find the date, schedule, venue and RSVP details."
+    />
+    <title>Tobe &amp; Chidera — Our Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f8f5ef;
+        --paper: #fffdf9;
+        --ink: #282720;
+        --muted: #77766c;
+        --olive: #747a5b;
+        --olive-dark: #535a40;
+        --line: #dedbd1;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+      }
+      .topbar {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 7vw;
+        color: white;
+      }
+      .brand {
+        font-family: var(--serif);
+        font-size: 22px;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .nav {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .nav a {
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-decoration: none;
+        opacity: 0.92;
+      }
+      .nav a:hover {
+        opacity: 0.65;
+      }
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      .hero {
+        min-height: 740px;
+        height: min(100vh, 940px);
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+        background: #43473d url("heroImage.jpg") center 40% / cover no-repeat;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(18, 20, 17, 0.42),
+          rgba(20, 21, 17, 0.23) 45%,
+          rgba(19, 20, 16, 0.57)
+        );
+      }
+      .hero-content {
+        position: relative;
+        max-width: 800px;
+        padding: 90px 24px 20px;
+      }
+      .eyebrow {
+        margin: 0 0 20px;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(58px, 10vw, 112px);
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+      .hero h1 span {
+        display: block;
+        font-size: 0.55em;
+        font-style: italic;
+        margin: 8px 0;
+      }
+      .hero-date {
+        margin: 29px 0 0;
+        font-size: 12px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+      }
+      .scroll-cue {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .scroll-cue::after {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 34px;
+        margin: 11px auto 0;
+        background: rgba(255, 255, 255, 0.75);
+      }
+      .section {
+        padding: 100px 7vw;
+      }
+      .section-inner {
+        width: min(1080px, 100%);
+        margin: 0 auto;
+      }
+      .section-label {
+        color: var(--olive);
+        margin-bottom: 13px;
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .section h2 {
+        font-family: var(--serif);
+        font-size: clamp(38px, 5vw, 58px);
+        font-weight: 400;
+        line-height: 1.14;
+        letter-spacing: -0.025em;
+      }
+      .intro {
+        text-align: center;
+        padding-top: 105px;
+        padding-bottom: 110px;
+      }
+      .intro .section-inner {
+        max-width: 760px;
+      }
+      .intro h2 {
+        margin-bottom: 20px;
+      }
+      .intro-copy {
+        margin: 0 auto;
+        max-width: 560px;
+        color: var(--muted);
+      }
+      .flourish {
+        color: var(--olive);
+        font-family: var(--serif);
+        font-size: 29px;
+        margin: 25px 0 15px;
+      }
+      .story {
+        background: var(--paper);
+      }
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 80px;
+      }
+      .story-photo {
+        min-height: 520px;
+        background: #d7d2c5 url("image2.jpg?auto=format&fit=crop&w=1200&q=85")
+          center / cover;
+      }
+      .story-copy {
+        max-width: 460px;
+      }
+      .story-copy p:not(.section-label) {
+        color: var(--muted);
+      }
+      .signature {
+        margin-top: 26px;
+        color: var(--olive-dark);
+        font-family: var(--serif);
+        font-size: 25px;
+        font-style: italic;
+      }
+      .details {
+        text-align: center;
+      }
+      .details h2 {
+        margin-bottom: 12px;
+      }
+      .details-lead {
+        color: var(--muted);
+        margin-bottom: 54px;
+      }
+      .schedule {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .event {
+        padding: 34px 24px 39px;
+      }
+      .event + .event {
+        border-left: 1px solid var(--line);
+      }
+      .event-time {
+        color: var(--olive);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .event h3 {
+        margin: 13px 0 7px;
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 400;
+      }
+      .event p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .venue {
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--olive-dark);
+        color: white;
+      }
+      .venue-photo {
+        min-height: 470px;
+        background: #6e7461
+          url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85")
+          center / cover;
+      }
+      .venue-copy {
+        display: flex;
+        align-items: center;
+        padding: 70px clamp(35px, 8vw, 110px);
+      }
+      .venue-copy .section-label {
+        color: #d1d2bd;
+      }
+      .venue-copy h2 {
+        margin-bottom: 20px;
+      }
+      .venue-copy p {
+        color: rgba(255, 255, 255, 0.76);
+      }
+      .venue-address {
+        margin: 24px 0;
+      }
+      .button {
+        display: inline-block;
+        padding: 13px 22px;
+        border: 1px solid currentColor;
+        color: inherit;
+        text-decoration: none;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .button:hover {
+        background: white;
+        color: var(--olive-dark);
+      }
+      .rsvp {
+        text-align: center;
+        background: var(--paper);
+      }
+      .rsvp .section-inner {
+        max-width: 660px;
+      }
+      .rsvp p {
+        color: var(--muted);
+      }
+      .rsvp-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 35px;
+        text-align: left;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+      .field label {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        padding: 13px 14px;
+        background: var(--cream);
+        color: var(--ink);
+        font: 14px var(--sans);
+      }
+      .field textarea {
+        min-height: 95px;
+        resize: vertical;
+      }
+      .rsvp-form .button {
+        grid-column: 1 / -1;
+        justify-self: center;
+        border: 0;
+        background: var(--olive-dark);
+        color: white;
+        cursor: pointer;
+        padding: 15px 29px;
+      }
+      .rsvp-form .button:hover {
+        background: var(--olive);
+      }
+      .form-note {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 12px;
+        min-height: 20px;
+        margin: 0;
+      }
+      footer {
+        padding: 38px 7vw;
+        text-align: center;
+        background: var(--cream);
+      }
+      footer .brand {
+        color: var(--olive-dark);
+      }
+      footer p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      @media (max-width: 760px) {
+        .topbar {
+          padding: 18px 6vw;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .nav {
+          display: none;
+          position: absolute;
+          top: 65px;
+          right: 6vw;
+          left: 6vw;
+          padding: 20px;
+          flex-direction: column;
+          gap: 17px;
+          background: rgba(40, 39, 32, 0.96);
+        }
+        .nav.open {
+          display: flex;
+        }
+        .hero {
+          min-height: 650px;
+          height: 90svh;
+          background-position: 58% center;
+        }
+        .section {
+          padding: 75px 7vw;
+        }
+        .story-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .story-photo {
+          min-height: 390px;
+          order: 2;
+        }
+        .schedule {
+          grid-template-columns: 1fr;
+        }
+        .event + .event {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .event {
+          padding: 28px 15px;
+        }
+        .venue {
+          grid-template-columns: 1fr;
+        }
+        .venue-photo {
+          min-height: 330px;
+        }
+        .venue-copy {
+          padding: 60px 8vw;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 62px;
+        }
+        .rsvp-form {
+          grid-template-columns: 1fr;
+        }
+        .field.full,
+        .rsvp-form .button,
+        .form-note {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Tobe and Chidera, home"
+        >T <span style="font-style: italic">&amp;</span> C</a
+      >
+      <button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#story">Our story</a><a href="#details">The day</a
+        ><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">Together with our families</p>
+          <h1>Tobe <span>&amp;</span> Chidera</h1>
+          <p class="hero-date">
+            Saturday · 2 January 2027<br />
+            Trend's Place Hotel Abuja<br />
+            1 Victor Idowu St, Lugbe 900107<br />
+            Federal Capital Territory, Abuja, Nigeria
+          </p>
+        </div>
+        <a class="scroll-cue" href="#welcome">Discover</a>
+      </section>
+
+      <section class="section intro" id="welcome">
+        <div class="section-inner">
+          <p class="section-label">We’re getting married</p>
+          <h2>And we’d love for you<br />to be there.</h2>
+          <div class="flourish">✳</div>
+          <p class="intro-copy">
+            With full hearts and so much joy, we invite you to celebrate the
+            beginning of our next chapter. Save the date and join us for a day
+            filled with love, laughter, good food and dancing.
+          </p>
+        </div>
+      </section>
+
+      <section class="section story" id="story">
+        <div class="section-inner story-grid">
+          <div class="story-copy">
+            <p class="section-label">A little about us</p>
+            <h2>Two lives,<br />one beautiful story.</h2>
+            <p>
+              What began as a chance meeting grew into a friendship, then a love
+              that feels like home. Through every adventure, quiet moment and
+              shared dream, we’ve found our favourite place is right beside each
+              other.
+            </p>
+            <p>
+              Now we’re ready for the next chapter, and there’s no one we’d
+              rather share it with than the people who have made our lives so
+              special.
+            </p>
+            <div class="signature">With love, Tobe &amp; Chidera</div>
+          </div>
+          <div
+            class="story-photo"
+            role="img"
+            aria-label="A couple celebrating their wedding day"
+          ></div>
+        </div>
+      </section>
+
+      <section class="section details" id="details">
+        <div class="section-inner">
+          <p class="section-label">Mark your calendar</p>
+          <h2>The wedding day</h2>
+          <p class="details-lead">Saturday, 2 January 2027 · Abuja, Nigeria</p>
+          <div class="schedule">
+            <article class="event">
+              <span class="event-time">10:00 in the morning</span>
+              <h3>Wedding ceremony</h3>
+              <p>Join us as we say “I do”<br />Trend’s Place Hotel Abuja</p>
+            </article>
+            <article class="event">
+              <span class="event-time">12:30 in the afternoon</span>
+              <h3>Reception</h3>
+              <p>Food, toasts and celebration<br />Trend’s Place Hotel Abuja</p>
+            </article>
+            <article class="event">
+              <span class="event-time">3:00 in the afternoon</span>
+              <h3>Dancing</h3>
+              <p>Stay for the music and memories<br />Trend’s Place Hotel Abuja</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="venue" id="venue">
+        <div
+          class="venue-photo"
+          role="img"
+          aria-label="An elegant wedding reception venue"
+        ></div>
+        <div class="venue-copy">
+          <div>
+            <p class="section-label">Where to join us</p>
+            <h2>Trend’s Place Hotel Abuja</h2>
+            <p>
+              We’ll gather at Trend’s Place Hotel Abuja for a joyful celebration.
+              The ceremony and reception are both at the same venue.
+            </p>
+            <p class="venue-address">
+              1 Victor Idowu St, Lugbe 900107<br />
+              Federal Capital Territory
+            </p>
+            <a
+              class="button"
+              href="https://maps.google.com/?q=Trend%27s+Place+Hotel+Abuja%2C+1+Victor+Idowu+St%2C+Lugbe+900107%2C+Federal+Capital+Territory"
+              target="_blank"
+              rel="noopener"
+              >Get directions</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section rsvp" id="rsvp">
+        <div class="section-inner">
+          <p class="section-label">Kindly reply by 14 December 2026</p>
+          <h2>Will you celebrate with us?</h2>
+          <p>
+            Please let us know if you can make it. We can’t wait to see you.
+          </p>
+          <form class="rsvp-form" id="rsvp-form">
+            <div class="field">
+              <label for="guest-name">Your name</label
+              ><input
+                id="guest-name"
+                name="name"
+                type="text"
+                placeholder="Full name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="guest-email">Email address</label
+              ><input
+                id="guest-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="field full">
+              <label for="attendance">Will you be joining us?</label
+              ><select id="attendance" name="attendance" required>
+                <option value="" disabled selected>Please choose</option>
+                <option>Joyfully accepts</option>
+                <option>Regretfully declines</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">A note for the couple (optional)</label
+              ><textarea
+                id="message"
+                name="message"
+                placeholder="Leave us a little message"
+              ></textarea>
+            </div>
+            <button class="button" type="submit">Send your RSVP</button>
+            <p class="form-note" id="form-note" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#home"
+        >Tobe <span style="font-style: italic">&amp;</span> Chidera</a
+      >
+      <p>Made with love · 2 January 2027</p>
+    </footer>
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector(".nav");
+      menuButton.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation",
+        );
+        menuButton.textContent = isOpen ? "×" : "☰";
+      });
+      navigation.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          navigation.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+          menuButton.textContent = "☰";
+        }),
+      );
+      document
+        .querySelector("#rsvp-form")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          document.querySelector("#form-note").textContent =
+            "Thank you! Your RSVP is ready to send. Please contact the couple to confirm your response.";
+          event.target.reset();
+        });
+    </script>
+  </body>
+</html>
