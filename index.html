@@ -268,6 +268,49 @@
         color: var(--muted);
         font-size: 13px;
       }
+      .event.colors-event {
+        grid-column: 1 / -1;
+        padding-top: 36px;
+        border-left: 0;
+        text-align: center;
+      }
+      .colors-event h3 {
+        margin-bottom: 16px;
+        color: #686868;
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .color-swatches {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+      .color-choice {
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .color-swatch {
+        width: 56px;
+        height: 56px;
+        border: 2px solid rgba(40, 39, 32, 0.12);
+      }
+      .color-swatch.gold {
+        background: #d6aa42;
+      }
+      .color-swatch.cream {
+        background: #fffdd0;
+      }
+      .color-swatch.green {
+        background: #747a5b;
+      }
       .venue {
         padding: 0;
         display: grid;
@@ -545,19 +588,39 @@
           <p class="details-lead">Saturday, 2 January 2027 · Abuja, Nigeria</p>
           <div class="schedule">
             <article class="event">
-              <span class="event-time">10:00 in the morning</span>
+              <span class="event-time">12:00 in the morning</span>
               <h3>Wedding ceremony</h3>
               <p>Join us as we say “I do”<br />Trend’s Place Hotel Abuja</p>
             </article>
             <article class="event">
-              <span class="event-time">12:30 in the afternoon</span>
+              <span class="event-time">2:30 in the afternoon</span>
               <h3>Reception</h3>
               <p>Food, toasts and celebration<br />Trend’s Place Hotel Abuja</p>
             </article>
             <article class="event">
-              <span class="event-time">3:00 in the afternoon</span>
-              <h3>Dancing</h3>
-              <p>Stay for the music and memories<br />Trend’s Place Hotel Abuja</p>
+              <span class="event-time">3:30 in the afternoon</span>
+              <h3>Dancing and entertainment</h3>
+              <p>
+                Stay for the music and memories<br />Trend’s Place Hotel Abuja
+              </p>
+            </article>
+
+            <article class="event colors-event">
+              <h3>Colours of the day</h3>
+              <div class="color-swatches">
+                <div class="color-choice">
+                  <span class="color-swatch gold" aria-hidden="true"></span>
+                  <span>Gold</span>
+                </div>
+                <div class="color-choice">
+                  <span class="color-swatch cream" aria-hidden="true"></span>
+                  <span>Cream</span>
+                </div>
+                <div class="color-choice">
+                  <span class="color-swatch green" aria-hidden="true"></span>
+                  <span>Green</span>
+                </div>
+              </div>
             </article>
           </div>
         </div>
@@ -574,8 +637,9 @@
             <p class="section-label">Where to join us</p>
             <h2>Trend’s Place Hotel Abuja</h2>
             <p>
-              We’ll gather at Trend’s Place Hotel Abuja for a joyful celebration.
-              The ceremony and reception are both at the same venue.
+              We’ll gather at Trend’s Place Hotel Abuja for a joyful
+              celebration. The ceremony and reception are both at the same
+              venue.
             </p>
             <p class="venue-address">
               1 Victor Idowu St, Lugbe 900107<br />
@@ -592,6 +656,7 @@
         </div>
       </section>
 
+      <!-- 
       <section class="section rsvp" id="rsvp">
         <div class="section-inner">
           <p class="section-label">Kindly reply by 14 December 2026</p>
@@ -640,7 +705,7 @@
             <p class="form-note" id="form-note" aria-live="polite"></p>
           </form>
         </div>
-      </section>
+      </section> -->
     </main>
     <footer>
       <a class="brand" href="#home"
