@@ -232,6 +232,21 @@
       .details {
         text-align: center;
       }
+      .photo-section {
+        padding: 54px 7vw;
+        background: var(--paper);
+      }
+      .photo-section-inner {
+        width: min(1300px, 100%);
+        margin: 0 auto;
+      }
+      .feature-photo {
+        display: block;
+        width: 100%;
+        height: clamp(300px, 52vw, 640px);
+        object-fit: cover;
+        object-position: center 42%;
+      }
       .details h2 {
         margin-bottom: 12px;
       }
@@ -578,6 +593,16 @@
             role="img"
             aria-label="A couple celebrating their wedding day"
           ></div>
+        </div>
+      </section>
+
+      <section class="photo-section" aria-label="A photo of Tobe and Chidera">
+        <div class="photo-section-inner">
+          <img
+            class="feature-photo"
+            src="image3.JPG"
+            alt="Tobe and Chidera celebrating together"
+          />
         </div>
       </section>
 
